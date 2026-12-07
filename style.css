@@ -1,0 +1,33 @@
+* { box-sizing: border-box; font-family: system-ui, sans-serif; }
+body { margin: 0; background: #f4f6f9; }
+header { background: #3b6ea5; color: white; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; }
+header h1 { margin: 0; font-size: 1.2rem; cursor: default; user-select: none; }
+header button { background: none; border: 1px solid white; color: white; padding: 5px 10px; border-radius: 5px; font-size: .8rem; cursor: pointer; }
+
+.container { max-width: 1200px; margin: 20px auto; padding: 0 10px; display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 15px; }
+.day-card { background: white; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,.08); overflow: hidden; }
+.day-header { background: #eef2f7; padding: 10px 15px; font-weight: bold; border-bottom: 2px solid #3b6ea5; }
+
+.lessons-table { width: 100%; border-collapse: collapse; }
+.lessons-table td { padding: 10px; border-bottom: 1px solid #eee; vertical-align: top; }
+.col-num { width: 40px; color: #888; text-align: center; font-weight: bold; background: #fafafa; }
+.col-subject { font-weight: 600; }
+.col-hw { color: #d35400; font-size: .9rem; }
+
+input, select, textarea, button { padding: 8px 10px; margin: 4px; border-radius: 6px; border: 1px solid #ccc; font-size: 1rem; width: calc(100% - 8px); }
+button { background: #3b6ea5; color: white; border: none; cursor: pointer; }
+.error { color: red; }
+
+.modal { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,.5); z-index: 100; align-items: center; justify-content: center; }
+.modal-content { max-width: 90%; width: 400px; margin: 0; }
+.card { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,.08); }
+
+#add-btn { display: none; position: fixed; bottom: 20px; right: 20px; width: 60px; height: 60px; border-radius: 50%; font-size: 30px; box-shadow: 0 4px 12px rgba(0,0,0,.3); z-index: 50; }
+
+@media (max-width: 400px) {
+  .container { grid-template-columns: 1fr; }
+  .lessons-table tr { display: grid; grid-template-columns: 40px 1fr; }
+  .col-hw { grid-column: 2; padding-top: 0; }
+  .col-hw::before { content: "ДЗ: "; color: #888; font-weight: normal; }
+  .col-subject small { display: block; color: #888; font-weight: normal; margin-top: 2px; }
+}

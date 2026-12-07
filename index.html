@@ -1,0 +1,52 @@
+html
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Дневник класса</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1 id="app-title">📚 Дневник класса</h1>
+    <button id="logout-btn" onclick="logout()" style="display:none;">Выйти</button>
+  </header>
+
+  <main class="container" id="schedule-container"></main>
+
+  <button id="add-btn" onclick="openAddForm()" style="display:none;">+</button>
+
+  <!-- Модалка входа (скрыта по умолчанию через CSS) -->
+  <div id="login-modal" class="modal">
+    <div class="modal-content card">
+      <h2>Вход для админа</h2>
+      <input id="login-user" placeholder="Логин" value="admin">
+      <input id="login-pass" type="password" placeholder="Пароль">
+      <button onclick="login()">Войти</button>
+      <button onclick="closeLogin()" style="background:#888;">Отмена</button>
+      <p id="login-err" class="error"></p>
+    </div>
+  </div>
+
+  <!-- Модалка добавления урока (скрыта по умолчанию) -->
+  <div id="add-modal" class="modal">
+    <div class="modal-content card">
+      <h2>Новый урок</h2>
+      <select id="s-day">
+        <option>Понедельник</option><option>Вторник</option>
+        <option>Среда</option><option>Четверг</option>
+        <option>Пятница</option><option>Суббота</option>
+      </select>
+      <input id="s-num" type="number" placeholder="№ урока" min="1" max="10">
+      <input id="s-subject" placeholder="Предмет">
+      <input id="s-room" placeholder="Кабинет">
+      <textarea id="s-hw" placeholder="Домашнее задание"></textarea>
+      <button onclick="addLesson()">Сохранить</button>
+      <button onclick="closeAddForm()" style="background:#888;">Отмена</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

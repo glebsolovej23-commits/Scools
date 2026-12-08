@@ -4,8 +4,8 @@ header { background: #3b6ea5; color: white; padding: 15px 20px; display: flex; j
 header h1 { margin: 0; font-size: 1.2rem; cursor: default; user-select: none; }
 header button { background: none; border: 1px solid white; color: white; padding: 5px 10px; border-radius: 5px; font-size: .8rem; cursor: pointer; }
 
-.container { max-width: 1200px; margin: 20px auto; padding: 0 10px; display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 15px; }
-.day-card { background: white; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,.08); overflow: hidden; }
+.container { max-width: 1200px; margin: 20px auto; padding: 0 10px; display: flex; justify-content: center; }
+.day-card { background: white; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,.08); overflow: hidden; width: 100%; max-width: 600px; }
 .day-header { background: #eef2f7; padding: 10px 15px; font-weight: bold; border-bottom: 2px solid #3b6ea5; }
 
 .lessons-table { width: 100%; border-collapse: collapse; }
@@ -24,8 +24,13 @@ button { background: #3b6ea5; color: white; border: none; cursor: pointer; }
 
 #add-btn { display: none; position: fixed; bottom: 20px; right: 20px; width: 60px; height: 60px; border-radius: 50%; font-size: 30px; box-shadow: 0 4px 12px rgba(0,0,0,.3); z-index: 50; }
 
+/* Запрещаем скролл контейнера, чтобы свайпы не конфликтовали */
+#schedule-container {
+  touch-action: pan-y;
+  user-select: none;
+}
+
 @media (max-width: 400px) {
-  .container { grid-template-columns: 1fr; }
   .lessons-table tr { display: grid; grid-template-columns: 40px 1fr; }
   .col-hw { grid-column: 2; padding-top: 0; }
   .col-hw::before { content: "ДЗ: "; color: #888; font-weight: normal; }

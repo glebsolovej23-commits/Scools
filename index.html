@@ -8,15 +8,15 @@
 </head>
 <body>
   <header>
-    <h1 id="app-title">📚 Scoolloock </h1>
+    <h1 id="app-title">📚 Scoolloock</h1>
     <button id="logout-btn" onclick="logout()" style="display:none;">Выйти</button>
   </header>
 
   <main class="container" id="schedule-container"></main>
+  <div id="dots-container" style="text-align: center; margin-bottom: 30px;"></div>
 
   <button id="add-btn" onclick="openAddForm()" style="display:none;">+</button>
 
-  <!-- Модалка входа (скрыта по умолчанию через CSS) -->
   <div id="login-modal" class="modal">
     <div class="modal-content card">
       <h2>Вход для админа</h2>
@@ -28,7 +28,6 @@
     </div>
   </div>
 
-  <!-- Модалка добавления урока (скрыта по умолчанию) -->
   <div id="add-modal" class="modal">
     <div class="modal-content card">
       <h2>Новый урок</h2>

@@ -1,9 +1,17 @@
 const DAYS = ["Понедельник", "Вторник", "Среда", "Четверг", "Пятница", "Суббота"];
 let isAdmin = false;
 let clickCount = 0;
-let currentDayIndex = 0;
 let scheduleData = [];
 let editingLessonId = null;
+
+// Автоопределение текущего дня
+let currentDayIndex = new Date().getDay() - 1; 
+// getDay(): 0 - Вс, 1 - Пн, 2 - Вт, ..., 6 - Сб
+// Вычитаем 1, чтобы получить индекс для массива DAYS (0 - Пн, 5 - Сб)
+// Если сегодня Вс (0) или Сб (6) — открываем Понедельник (0)
+if (currentDayIndex < 0 || currentDayIndex > 5) {
+  currentDayIndex = 0; 
+}
 
 // Проверка темы при загрузке
 if (localStorage.getItem('theme') === 'dark') {

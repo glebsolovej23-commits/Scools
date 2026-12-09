@@ -9,19 +9,17 @@ const BIN_ID = '6b16e7229ae09061bb9e1116';
 const API_KEY = '$2a$10$WHXWOAs9gpUcWa7E5MDR5.XMMk2S4JAh3srE9GQpfEpu5yGnX2oAu';
 const JSONBIN_URL = `https://api.jsonbin.io/v3/b/${BIN_ID}`;
 
-// Функция для чтения данных из облака (ИСПРАВЛЕНА)
+// Функция для чтения данных из облака
 async function readData() {
   try {
     const res = await fetch(JSONBIN_URL + '/latest', {
       headers: { 'X-Master-Key': API_KEY }
     });
     const json = await res.json();
-    
-    // Если JSONBin вернул данные в поле "record" (стандартный формат)
+
     if (json && json.record && json.record.schedule) {
       return json.record;
     }
-    // Если это просто массив или другой формат, возвращаем пустую структуру
     return { users: [{ username: 'admin', password: '20140306' }], schedule: [] };
   } catch (e) {
     console.error('Ошибка чтения:', e);
@@ -61,7 +59,7 @@ app.post('/api/login', async (req, res) => {
   const { username, password } = req.body;
   const data = await readData();
   const user = data.users.find(u => u.username === username);
-  
+
   if (!user || password !== user.password) {
     return res.status(401).json({ error: 'Неверный логин или пароль' });
   }
@@ -97,19 +95,45 @@ app.post('/api/schedule', requireAuth, async (req, res) => {
   const { day, lesson_num, subject, room, homework } = req.body;
   const data = await readData();
   const item = { id: Date.now(), day, lesson_num, subject, room, homework };
-  
-  if (!data.schedule) data.schedule = []; // Защита от пустоты
+
+  if (!data.schedule) data.schedule = [];
   data.schedule.push(item);
-  
+
   await writeData(data);
   res.json(item);
+});
+
+// Редактировать урок
+app.put('/api/schedule/:id', requireAuth, async (req, res) => {
+  const { day, lesson_num, subject, room, homework } = req.body;
+  const data = await readData();
+  
+  if (!data.schedule) data.schedule = [];
+
+  const lessonIndex = data.schedule.findIndex(s => String(s.id) === String(req.params.id));
+
+  if (lessonIndex === -1) {
+    return res.status(404).json({ error: 'Урок не найден' });
+  }
+
+  data.schedule[lessonIndex] = {
+    ...data.schedule[lessonIndex],
+    day,
+    lesson_num,
+    subject,
+    room,
+    homework
+  };
+
+  await writeData(data);
+  res.json(data.schedule[lessonIndex]);
 });
 
 // Удалить урок
 app.delete('/api/schedule/:id', requireAuth, async (req, res) => {
   const data = await readData();
-  if (!data.schedule) data.schedule = []; // Защита от пустоты
-  
+  if (!data.schedule) data.schedule = [];
+
   data.schedule = data.schedule.filter(s => s.id != req.params.id);
   await writeData(data);
   res.json({ ok: true });

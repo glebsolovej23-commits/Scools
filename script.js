@@ -1,8 +1,9 @@
 const DAYS = ["Понедельник", "Вторник", "Среда", "Четверг", "Пятница", "Суббота"];
 let isAdmin = false;
 let clickCount = 0;
-let currentDayIndex = 0; // Индекс текущего дня (0 - Пн, 1 - Вт и т.д.)
-let scheduleData = [];   // Храним все данные здесь
+let currentDayIndex = 0;
+let scheduleData = [];
+let editingLessonId = null;
 
 // Секретный вход (5 кликов)
 document.getElementById('app-title').addEventListener('click', () => {
@@ -39,10 +40,9 @@ function renderDay() {
   const day = DAYS[currentDayIndex];
   const lessons = scheduleData.filter(s => s.day === day).sort((a, b) => a.lesson_num - b.lesson_num);
 
-  // Создаем карточку дня
   const card = document.createElement('div');
   card.className = 'day-card';
-  
+
   if (!lessons.length) {
     card.innerHTML = `<div class="day-header">${day}</div><p style="text-align:center; padding:20px; color:#888;">Нет уроков</p>`;
   } else {
@@ -51,7 +51,10 @@ function renderDay() {
       html += `<tr>
         <td class="col-num">${l.lesson_num}</td>
         <td class="col-subject">${l.subject} <small>${l.room ? 'каб. ' + l.room : ''}</small>
-          ${isAdmin ? `<button onclick="delLesson(${l.id})" style="background:red; padding:2px 6px; font-size:.7rem; margin-left:5px;">❌</button>` : ''}
+          ${isAdmin ? `
+            <button onclick="editLesson(${l.id})" style="background:#3b6ea5; padding:2px 6px; font-size:.7rem; margin-left:5px;">✏️</button>
+            <button onclick="delLesson(${l.id})" style="background:red; padding:2px 6px; font-size:.7rem; margin-left:5px;">❌</button>
+          ` : ''}
         </td>
         <td class="col-hw">${l.homework ? l.homework : '<span style="color: #d35400; font-weight: bold;">—</span>'}</td>
       </tr>`;
@@ -61,7 +64,6 @@ function renderDay() {
   }
   container.appendChild(card);
 
-  // Точки внизу (индикатор дня)
   DAYS.forEach((_, i) => {
     const dot = document.createElement('span');
     dot.style.cssText = `display:inline-block; width:10px; height:10px; border-radius:50%; margin:0 5px; background:${i === currentDayIndex ? '#3b6ea5' : '#ccc'}; transition: 0.3s;`;
@@ -69,9 +71,7 @@ function renderDay() {
   });
 }
 
-// ==========================================
-// ЛОГИКА СВАЙПОВ (ТАЧИ)
-// ==========================================
+// ЛОГИКА СВАЙПОВ
 let touchStartX = 0;
 let touchEndX = 0;
 const swipeContainer = document.getElementById('schedule-container');
@@ -86,18 +86,14 @@ swipeContainer.addEventListener('touchend', e => {
 }, { passive: true });
 
 function handleSwipe() {
-  const threshold = 50; // Минимальная длина свайпа
-  
+  const threshold = 50;
   if (touchEndX < touchStartX - threshold) {
-    // Свайп влево (следующий день)
     if (currentDayIndex < DAYS.length - 1) {
       currentDayIndex++;
       renderDay();
     }
   }
-  
   if (touchEndX > touchStartX + threshold) {
-    // Свайп вправо (предыдущий день)
     if (currentDayIndex > 0) {
       currentDayIndex--;
       renderDay();
@@ -105,13 +101,41 @@ function handleSwipe() {
   }
 }
 
-// ==========================================
-// МОДАЛКИ И ЛОГИКА
-// ==========================================
+// МОДАЛКИ
 function openLogin() { document.getElementById('login-modal').style.display = 'flex'; }
 function closeLogin() { document.getElementById('login-modal').style.display = 'none'; }
-function openAddForm() { document.getElementById('add-modal').style.display = 'flex'; }
-function closeAddForm() { document.getElementById('add-modal').style.display = 'none'; }
+
+function openAddForm() { 
+  editingLessonId = null;
+  document.querySelector('#add-modal h2').textContent = 'Новый урок';
+  document.getElementById('s-day').value = DAYS[currentDayIndex];
+  document.getElementById('s-num').value = '';
+  document.getElementById('s-subject').value = '';
+  document.getElementById('s-room').value = '';
+  document.getElementById('s-hw').value = '';
+  document.getElementById('add-modal').style.display = 'flex'; 
+}
+
+function closeAddForm() { 
+  document.getElementById('add-modal').style.display = 'none'; 
+  editingLessonId = null;
+}
+
+function editLesson(id) {
+  const lesson = scheduleData.find(l => l.id === id);
+  if (!lesson) return;
+
+  editingLessonId = id;
+  document.querySelector('#add-modal h2').textContent = 'Редактировать урок';
+  
+  document.getElementById('s-day').value = lesson.day;
+  document.getElementById('s-num').value = lesson.lesson_num;
+  document.getElementById('s-subject').value = lesson.subject;
+  document.getElementById('s-room').value = lesson.room || '';
+  document.getElementById('s-hw').value = lesson.homework || '';
+  
+  document.getElementById('add-modal').style.display = 'flex';
+}
 
 async function login() {
   const username = document.getElementById('login-user').value;
@@ -148,18 +172,20 @@ async function addLesson() {
   const homework = document.getElementById('s-hw').value;
   if (!subject) return alert('Введите предмет');
 
-  await fetch('/api/schedule', {
-    method: 'POST',
+  const url = editingLessonId ? '/api/schedule/' + editingLessonId : '/api/schedule';
+  const method = editingLessonId ? 'PUT' : 'POST';
+
+  await fetch(url, {
+    method: method,
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ day, lesson_num, subject, room, homework })
   });
-  
+
   closeAddForm();
-  
-  // Переключаемся на тот день, в который добавили урок
+
   const newDayIndex = DAYS.indexOf(day);
   if (newDayIndex !== -1) currentDayIndex = newDayIndex;
-  
+
   load();
 }
 

@@ -94,20 +94,26 @@ header .btn-outline:hover { background: white; color: #2c3e50; }
 .col-subject small { display: block; color: #adb5bd; font-weight: normal; font-size: 0.8rem; margin-top: 2px; }
 .col-hw { color: #e67e22; font-size: 0.95rem; line-height: 1.4; word-break: break-word; }
 
-/* КНОПКИ В ТАБЛИЦЕ (Редактировать/Удалить) */
-.lessons-table button {
-  width: auto !important;
-  padding: 6px 10px !important;
-  font-size: 0.75rem !important;
-  margin: 0 !important;
-  border-radius: 6px !important;
+/* СТИЛИ ДЛЯ КНОПОК АДМИНКИ (карандаш и корзина) */
+.admin-btn {
+  width: 32px !important;
+  height: 32px !important;
+  padding: 0 !important;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: transform 0.1s, filter 0.2s;
+  border-radius: 6px !important;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
 }
-.lessons-table button:active { transform: scale(0.92); }
-.lessons-table button:hover { filter: brightness(0.9); }
+.admin-btn:active { transform: scale(0.9); }
+
+.edit-btn { background: #e3f2fd !important; color: #1976d2 !important; }
+.edit-btn:hover { background: #bbdefb !important; }
+
+.del-btn { background: #ffebee !important; color: #d32f2f !important; }
+.del-btn:hover { background: #ffcdd2 !important; }
 
 /* ФОРМЫ */
 input, select, textarea { 
@@ -180,9 +186,8 @@ button:hover { background: #2980b9; }
 
 #schedule-container { touch-action: pan-y; user-select: none; }
 
-
 /* ========================================= */
-/* ТЕМНАЯ ТЕМА (ЖЕСТКО С !IMPORTANT)         */
+/* ТЕМНАЯ ТЕМА                               */
 /* ========================================= */
 body.dark { background: #121212 !important; color: #e0e0e0 !important; }
 body.dark header { background: #1e1e1e !important; }
@@ -196,6 +201,12 @@ body.dark .modal-content { background: #1e1e1e !important; color: #fff !importan
 body.dark .modal-content h2 { color: #fff !important; }
 body.dark input, body.dark select, body.dark textarea { background: #2a2a2a !important; border-color: #444 !important; color: #fff !important; }
 body.dark header .btn-outline:hover { background: #333 !important; color: #fff !important; }
+
+/* Адаптация кнопок админки под темную тему */
+body.dark .edit-btn { background: #1e3a5f !important; color: #90caf9 !important; }
+body.dark .edit-btn:hover { background: #2a4b75 !important; }
+body.dark .del-btn { background: #4a1c1c !important; color: #ef9a9a !important; }
+body.dark .del-btn:hover { background: #5c2424 !important; }
 
 /* МОБИЛЬНАЯ ВЕРСИЯ */
 @media (max-width: 500px) {

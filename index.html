@@ -4,7 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Дневник класса</title>
-  <link rel="stylesheet" href="style.css">
+  
+  <!-- Принудительный сброс кэша для стилей -->
+  <script>
+    document.write('<link rel="stylesheet" href="style.css?v=' + new Date().getTime() + '">');
+  </script>
 </head>
 <body>
   <header>
@@ -52,6 +56,9 @@
     </div>
   </div>
 
-  <script src="script.js"></script>
+  <!-- Принудительный сброс кэша для скрипта -->
+  <script>
+    document.write('<script src="script.js?v=' + new Date().getTime() + '"><\/script>');
+  </script>
 </body>
 </html>

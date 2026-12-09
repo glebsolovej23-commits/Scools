@@ -9,101 +9,43 @@ body {
 }
 
 /* ШАПКА */
-header { 
-  background: #2c3e50; 
-  color: white; 
-  padding: 12px 20px; 
-  display: flex; 
-  justify-content: space-between; 
-  align-items: center; 
-  box-shadow: 0 2px 4px rgba(0,0,0,0.1); 
-  position: sticky; 
-  top: 0; 
-  z-index: 10; 
-  transition: background 0.3s; 
-}
+header { background: #2c3e50; color: white; padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 10; transition: background 0.3s; }
 header h1 { margin: 0; font-size: 1.1rem; font-weight: 600; cursor: default; user-select: none; letter-spacing: 0.5px; }
-
-/* Кнопки в шапке */
-header .btn-icon { 
-  background: transparent; 
-  border: none; 
-  color: white; 
-  padding: 6px; 
-  cursor: pointer; 
-  display: flex; 
-  align-items: center; 
-  justify-content: center; 
-  border-radius: 6px; 
-  transition: background 0.2s, transform 0.1s; 
-}
+header .btn-icon { background: transparent; border: none; color: white; padding: 6px; cursor: pointer; display: flex; align-items: center; justify-content: center; border-radius: 6px; transition: background 0.2s, transform 0.1s; }
 header .btn-icon:active { transform: scale(0.9); }
 header .btn-icon:hover { background: rgba(255,255,255,0.15); }
-
-header .btn-outline { 
-  background: transparent; 
-  border: 1px solid rgba(255,255,255,0.4); 
-  color: white; 
-  padding: 6px 14px; 
-  border-radius: 6px; 
-  font-size: 0.85rem; 
-  cursor: pointer; 
-  transition: all 0.2s; 
-}
+header .btn-outline { background: transparent; border: 1px solid rgba(255,255,255,0.4); color: white; padding: 6px 14px; border-radius: 6px; font-size: 0.85rem; cursor: pointer; transition: all 0.2s; }
 header .btn-outline:hover { background: white; color: #2c3e50; }
 
 /* КОНТЕЙНЕР */
 .container { max-width: 800px; margin: 20px auto; padding: 0 15px; display: flex; justify-content: center; }
 
 /* КАРТОЧКА ДНЯ */
-.day-card { 
-  background: white; 
-  border-radius: 12px; 
-  box-shadow: 0 4px 12px rgba(0,0,0,0.05); 
-  overflow: hidden; 
-  width: 100%; 
-  transition: background 0.3s; 
-}
-.day-header { 
-  background: #f8f9fa; 
-  padding: 15px 20px; 
-  font-weight: 600; 
-  font-size: 1.1rem; 
-  color: #2c3e50; 
-  border-bottom: 1px solid #e9ecef; 
-  display: flex; 
-  align-items: center; 
-  gap: 10px; 
-  transition: background 0.3s, color 0.3s; 
-}
+.day-card { background: white; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); overflow: hidden; width: 100%; transition: background 0.3s; }
+.day-header { background: #f8f9fa; padding: 15px 20px; font-weight: 600; font-size: 1.1rem; color: #2c3e50; border-bottom: 1px solid #e9ecef; display: flex; align-items: center; gap: 10px; transition: background 0.3s, color 0.3s; }
 
 /* ТАБЛИЦА */
 .lessons-table { width: 100%; border-collapse: collapse; }
 .lessons-table td { padding: 14px 16px; border-bottom: 1px solid #f0f0f0; vertical-align: top; }
 .lessons-table tr:last-child td { border-bottom: none; }
-
-.col-num { 
-  width: 50px; 
-  color: #adb5bd; 
-  text-align: center; 
-  font-weight: 600; 
-  background: #fafbfc; 
-  font-size: 0.95rem; 
-}
+.col-num { width: 50px; color: #adb5bd; text-align: center; font-weight: 600; background: #fafbfc; font-size: 0.95rem; }
 .col-subject { font-weight: 600; color: #2c3e50; font-size: 1rem; }
 .col-subject small { display: block; color: #adb5bd; font-weight: normal; font-size: 0.8rem; margin-top: 2px; }
 .col-hw { color: #e67e22; font-size: 0.95rem; line-height: 1.4; word-break: break-word; }
 
-/* СТИЛИ ДЛЯ КНОПОК АДМИНКИ (карандаш и корзина) */
+/* ========================================= */
+/* КНОПКИ АДМИНКИ (МАЛЕНЬКИЕ И АККУРАТНЫЕ)   */
+/* ========================================= */
 .admin-btn {
-  width: 32px !important;
-  height: 32px !important;
+  width: 26px !important;
+  height: 26px !important;
   padding: 0 !important;
-  display: inline-flex;
+  margin: 0 !important;
+  display: inline-flex !important;
   align-items: center;
   justify-content: center;
   border-radius: 6px !important;
-  border: none;
+  border: none !important;
   cursor: pointer;
   transition: background 0.2s, transform 0.1s;
 }
@@ -116,79 +58,24 @@ header .btn-outline:hover { background: white; color: #2c3e50; }
 .del-btn:hover { background: #ffcdd2 !important; }
 
 /* ФОРМЫ */
-input, select, textarea { 
-  padding: 10px 12px; 
-  margin: 5px 0; 
-  border-radius: 8px; 
-  border: 1px solid #ced4da; 
-  font-size: 1rem; 
-  width: 100%; 
-  transition: border-color 0.2s; 
-}
+input, select, textarea { padding: 10px 12px; margin: 5px 0; border-radius: 8px; border: 1px solid #ced4da; font-size: 1rem; width: 100%; transition: border-color 0.2s; }
 input:focus, select:focus, textarea:focus { outline: none; border-color: #3498db; }
-
-button { 
-  padding: 10px 16px; 
-  margin: 5px 0; 
-  border-radius: 8px; 
-  border: none; 
-  background: #3498db; 
-  color: white; 
-  font-size: 1rem; 
-  font-weight: 500; 
-  cursor: pointer; 
-  width: 100%; 
-  transition: background 0.2s, transform 0.1s; 
-}
+button { padding: 10px 16px; margin: 5px 0; border-radius: 8px; border: none; background: #3498db; color: white; font-size: 1rem; font-weight: 500; cursor: pointer; width: 100%; transition: background 0.2s, transform 0.1s; }
 button:active { transform: scale(0.97); }
 button:hover { background: #2980b9; }
 .error { color: #e74c3c; font-size: 0.9rem; margin-top: 10px; }
 
 /* МОДАЛКИ */
-.modal { 
-  display: none; 
-  position: fixed; 
-  top: 0; left: 0; right: 0; bottom: 0; 
-  background: rgba(0,0,0,0.5); 
-  z-index: 100; 
-  align-items: center; 
-  justify-content: center; 
-  backdrop-filter: blur(2px); 
-}
-.modal-content { 
-  max-width: 90%; 
-  width: 450px; 
-  margin: 0; 
-  background: white; 
-  padding: 24px; 
-  border-radius: 12px; 
-  box-shadow: 0 10px 25px rgba(0,0,0,0.2); 
-  transition: background 0.3s; 
-}
+.modal { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 100; align-items: center; justify-content: center; backdrop-filter: blur(2px); }
+.modal-content { max-width: 90%; width: 450px; margin: 0; background: white; padding: 24px; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.2); transition: background 0.3s; }
 .modal-content h2 { margin-top: 0; color: #2c3e50; font-size: 1.2rem; margin-bottom: 15px; transition: color 0.3s; }
 
 /* ПЛАВАЮЩАЯ КНОПКА */
-#add-btn { 
-  display: none; 
-  position: fixed; 
-  bottom: 25px; 
-  right: 25px; 
-  width: 60px; 
-  height: 60px; 
-  border-radius: 50%; 
-  font-size: 28px; 
-  box-shadow: 0 4px 15px rgba(52, 152, 219, 0.4); 
-  z-index: 50; 
-  padding: 0; 
-  align-items: center; 
-  justify-content: center; 
-}
+#add-btn { display: none; position: fixed; bottom: 25px; right: 25px; width: 60px; height: 60px; border-radius: 50%; font-size: 28px; box-shadow: 0 4px 15px rgba(52, 152, 219, 0.4); z-index: 50; padding: 0; align-items: center; justify-content: center; }
 
 #schedule-container { touch-action: pan-y; user-select: none; }
 
-/* ========================================= */
-/* ТЕМНАЯ ТЕМА                               */
-/* ========================================= */
+/* ТЕМНАЯ ТЕМА */
 body.dark { background: #121212 !important; color: #e0e0e0 !important; }
 body.dark header { background: #1e1e1e !important; }
 body.dark .day-card { background: #1e1e1e !important; box-shadow: 0 4px 12px rgba(0,0,0,0.3) !important; }
@@ -202,7 +89,6 @@ body.dark .modal-content h2 { color: #fff !important; }
 body.dark input, body.dark select, body.dark textarea { background: #2a2a2a !important; border-color: #444 !important; color: #fff !important; }
 body.dark header .btn-outline:hover { background: #333 !important; color: #fff !important; }
 
-/* Адаптация кнопок админки под темную тему */
 body.dark .edit-btn { background: #1e3a5f !important; color: #90caf9 !important; }
 body.dark .edit-btn:hover { background: #2a4b75 !important; }
 body.dark .del-btn { background: #4a1c1c !important; color: #ef9a9a !important; }

@@ -5,6 +5,18 @@ let currentDayIndex = 0;
 let scheduleData = [];
 let editingLessonId = null;
 
+// Проверка сохраненной темы при загрузке
+if (localStorage.getItem('theme') === 'dark') {
+  document.body.classList.add('dark-mode');
+  // Меняем иконку на солнце сразу при загрузке
+  setTimeout(() => {
+    const icon = document.getElementById('theme-icon');
+    if (icon) {
+      icon.innerHTML = '<circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>';
+    }
+  }, 100);
+}
+
 // Секретный вход (5 кликов)
 document.getElementById('app-title').addEventListener('click', () => {
   clickCount++;
@@ -19,7 +31,7 @@ async function checkAuth() {
   const me = await fetch('/api/me').then(r => r.json());
   if (me.user) {
     isAdmin = true;
-    document.getElementById('add-btn').style.display = 'block';
+    document.getElementById('add-btn').style.display = 'flex';
     document.getElementById('logout-btn').style.display = 'block';
   }
   load();
@@ -29,6 +41,15 @@ checkAuth();
 async function load() {
   scheduleData = await fetch('/api/schedule').then(r => r.json());
   renderDay();
+}
+
+function getLessonsWord(count) {
+  const lastDigit = count % 10;
+  const lastTwoDigits = count % 100;
+  if (lastTwoDigits >= 11 && lastTwoDigits <= 19) return 'уроков';
+  if (lastDigit === 1) return 'урок';
+  if (lastDigit >= 2 && lastDigit <= 4) return 'урока';
+  return 'уроков';
 }
 
 function renderDay() {
@@ -43,17 +64,24 @@ function renderDay() {
   const card = document.createElement('div');
   card.className = 'day-card';
 
+  const countText = lessons.length 
+    ? `${lessons.length} ${getLessonsWord(lessons.length)}` 
+    : 'Нет уроков';
+
   if (!lessons.length) {
-    card.innerHTML = `<div class="day-header">${day}</div><p style="text-align:center; padding:20px; color:#888;">Нет уроков</p>`;
+    card.innerHTML = `<div class="day-header">${day} <span style="color:#888; font-weight:normal; font-size:0.9rem;">· ${countText}</span></div><p style="text-align:center; padding:20px; color:#888;">Нет уроков</p>`;
   } else {
-    let html = `<div class="day-header">${day}</div><table class="lessons-table"><tbody>`;
+    let html = `<div class="day-header">${day} <span style="color:#888; font-weight:normal; font-size:0.9rem;">· ${countText}</span></div><table class="lessons-table"><tbody>`;
     lessons.forEach(l => {
       html += `<tr>
         <td class="col-num">${l.lesson_num}</td>
-        <td class="col-subject">${l.subject} <small>${l.room ? 'каб. ' + l.room : ''}</small>
+        <td class="col-subject">
+          <div>${l.subject} <small>${l.room ? 'каб. ' + l.room : ''}</small></div>
           ${isAdmin ? `
-            <button onclick="editLesson(${l.id})" style="background:#3b6ea5; padding:2px 6px; font-size:.7rem; margin-left:5px;">✏️</button>
-            <button onclick="delLesson(${l.id})" style="background:red; padding:2px 6px; font-size:.7rem; margin-left:5px;">❌</button>
+            <div style="display: flex; gap: 5px; margin-top: 6px;">
+              <button onclick="editLesson(${l.id})" style="background:#3498db;">✏️</button>
+              <button onclick="delLesson(${l.id})" style="background:#e74c3c;">❌</button>
+            </div>
           ` : ''}
         </td>
         <td class="col-hw">${l.homework ? l.homework : '<span style="color: #d35400; font-weight: bold;">—</span>'}</td>
@@ -66,7 +94,7 @@ function renderDay() {
 
   DAYS.forEach((_, i) => {
     const dot = document.createElement('span');
-    dot.style.cssText = `display:inline-block; width:10px; height:10px; border-radius:50%; margin:0 5px; background:${i === currentDayIndex ? '#3b6ea5' : '#ccc'}; transition: 0.3s;`;
+    dot.style.cssText = `display:inline-block; width:10px; height:10px; border-radius:50%; margin:0 5px; background:${i === currentDayIndex ? '#3498db' : '#ccc'}; transition: 0.3s;`;
     dots.appendChild(dot);
   });
 }
@@ -148,7 +176,7 @@ async function login() {
   if (r.ok) {
     isAdmin = true;
     closeLogin();
-    document.getElementById('add-btn').style.display = 'block';
+    document.getElementById('add-btn').style.display = 'flex';
     document.getElementById('logout-btn').style.display = 'block';
     renderDay();
   } else {
@@ -182,10 +210,8 @@ async function addLesson() {
   });
 
   closeAddForm();
-
   const newDayIndex = DAYS.indexOf(day);
   if (newDayIndex !== -1) currentDayIndex = newDayIndex;
-
   load();
 }
 
@@ -193,4 +219,17 @@ async function delLesson(id) {
   if (!confirm('Удалить урок?')) return;
   await fetch('/api/schedule/' + id, { method: 'DELETE' });
   load();
+}
+
+function toggleTheme() {
+  document.body.classList.toggle('dark-mode');
+  const isDark = document.body.classList.contains('dark-mode');
+  const icon = document.getElementById('theme-icon');
+  
+  if (isDark) {
+    icon.innerHTML = '<circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>';
+  } else {
+    icon.innerHTML = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
+  }
+  localStorage.setItem('theme', isDark ? 'dark' : 'light');
 }

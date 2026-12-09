@@ -8,8 +8,15 @@
 </head>
 <body>
   <header>
-    <h1 id="app-title">📚 Scoolloock</h1>
-    <button id="logout-btn" onclick="logout()" style="display:none;">Выйти</button>
+    <h1 id="app-title">Scoolloock</h1>
+    <div style="display: flex; gap: 15px; align-items: center;">
+      <button id="theme-btn" onclick="toggleTheme()" class="btn-icon" title="Сменить тему">
+        <svg id="theme-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </button>
+      <button id="logout-btn" onclick="logout()" style="display:none;" class="btn-outline">Выйти</button>
+    </div>
   </header>
 
   <main class="container" id="schedule-container"></main>
@@ -23,7 +30,7 @@
       <input id="login-user" placeholder="Логин" value="admin">
       <input id="login-pass" type="password" placeholder="Пароль">
       <button onclick="login()">Войти</button>
-      <button onclick="closeLogin()" style="background:#888;">Отмена</button>
+      <button onclick="closeLogin()" style="background:#6c757d; margin-top:5px;">Отмена</button>
       <p id="login-err" class="error"></p>
     </div>
   </div>
@@ -41,7 +48,7 @@
       <input id="s-room" placeholder="Кабинет">
       <textarea id="s-hw" placeholder="Домашнее задание"></textarea>
       <button onclick="addLesson()">Сохранить</button>
-      <button onclick="closeAddForm()" style="background:#888;">Отмена</button>
+      <button onclick="closeAddForm()" style="background:#6c757d; margin-top:5px;">Отмена</button>
     </div>
   </div>
 

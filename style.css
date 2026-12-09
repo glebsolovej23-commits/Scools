@@ -2,11 +2,7 @@
 body { margin: 0; background: #f0f2f5; color: #333; -webkit-tap-highlight-color: transparent; transition: background 0.3s, color 0.3s; }
 
 /* ШАПКА */
-header { 
-  background: #2c3e50; color: white; padding: 12px 20px; 
-  display: flex; justify-content: space-between; align-items: center; 
-  box-shadow: 0 2px 4px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 10;
-}
+header { background: #2c3e50; color: white; padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 10; transition: background 0.3s; }
 header h1 { margin: 0; font-size: 1.1rem; font-weight: 600; cursor: default; user-select: none; letter-spacing: 0.5px; }
 header .btn-icon { background: transparent; border: none; color: white; padding: 6px; cursor: pointer; display: flex; align-items: center; justify-content: center; border-radius: 6px; transition: background 0.2s; }
 header .btn-icon:hover { background: rgba(255,255,255,0.15); }
@@ -18,7 +14,7 @@ header .btn-outline:hover { background: white; color: #2c3e50; }
 
 /* КАРТОЧКА ДНЯ */
 .day-card { background: white; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); overflow: hidden; width: 100%; transition: background 0.3s; }
-.day-header { background: #f8f9fa; padding: 15px 20px; font-weight: 600; font-size: 1.1rem; color: #2c3e50; border-bottom: 1px solid #e9ecef; display: flex; align-items: center; gap: 10px; transition: background 0.3s; }
+.day-header { background: #f8f9fa; padding: 15px 20px; font-weight: 600; font-size: 1.1rem; color: #2c3e50; border-bottom: 1px solid #e9ecef; display: flex; align-items: center; gap: 10px; transition: background 0.3s, color 0.3s; }
 
 /* ТАБЛИЦА */
 .lessons-table { width: 100%; border-collapse: collapse; }
@@ -39,8 +35,8 @@ button:hover { background: #2980b9; }
 
 /* МОДАЛКИ */
 .modal { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 100; align-items: center; justify-content: center; backdrop-filter: blur(2px); }
-.modal-content { max-width: 90%; width: 450px; margin: 0; background: white; padding: 24px; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.2); }
-.modal-content h2 { margin-top: 0; color: #2c3e50; font-size: 1.2rem; margin-bottom: 15px; }
+.modal-content { max-width: 90%; width: 450px; margin: 0; background: white; padding: 24px; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.2); transition: background 0.3s; }
+.modal-content h2 { margin-top: 0; color: #2c3e50; font-size: 1.2rem; margin-bottom: 15px; transition: color 0.3s; }
 
 /* ПЛАВАЮЩАЯ КНОПКА */
 #add-btn { display: none; position: fixed; bottom: 25px; right: 25px; width: 60px; height: 60px; border-radius: 50%; font-size: 28px; box-shadow: 0 4px 15px rgba(52, 152, 219, 0.4); z-index: 50; padding: 0; align-items: center; justify-content: center; }
@@ -50,19 +46,21 @@ button:hover { background: #2980b9; }
 
 #schedule-container { touch-action: pan-y; user-select: none; }
 
-/* ТЕМНАЯ ТЕМА */
-body.dark-mode { background: #121212; color: #e0e0e0; }
-body.dark-mode header { background: #1e1e1e; }
-body.dark-mode .day-card { background: #1e1e1e; box-shadow: 0 4px 12px rgba(0,0,0,0.3); }
-body.dark-mode .day-header { background: #252525; border-bottom-color: #333; color: #fff; }
-body.dark-mode .lessons-table td { border-bottom-color: #333; }
-body.dark-mode .col-num { background: #252525; color: #888; }
-body.dark-mode .col-subject { color: #fff; }
-body.dark-mode .col-hw { color: #f39c12; }
-body.dark-mode .modal-content { background: #1e1e1e; color: #fff; }
-body.dark-mode .modal-content h2 { color: #fff; }
-body.dark-mode input, body.dark-mode select, body.dark-mode textarea { background: #2a2a2a; border-color: #444; color: #fff; }
-body.dark-mode header .btn-outline:hover { background: #333; color: #fff; }
+/* ========================================= */
+/* ТЕМНАЯ ТЕМА (все стили строго для body.dark) */
+/* ========================================= */
+body.dark { background: #121212; color: #e0e0e0; }
+body.dark header { background: #1e1e1e; }
+body.dark .day-card { background: #1e1e1e; box-shadow: 0 4px 12px rgba(0,0,0,0.3); }
+body.dark .day-header { background: #252525; border-bottom-color: #333; color: #fff; }
+body.dark .lessons-table td { border-bottom-color: #333; }
+body.dark .col-num { background: #252525; color: #888; }
+body.dark .col-subject { color: #fff; }
+body.dark .col-hw { color: #f39c12; }
+body.dark .modal-content { background: #1e1e1e; color: #fff; }
+body.dark .modal-content h2 { color: #fff; }
+body.dark input, body.dark select, body.dark textarea { background: #2a2a2a; border-color: #444; color: #fff; }
+body.dark header .btn-outline:hover { background: #333; color: #fff; }
 
 /* МОБИЛЬНАЯ ВЕРСИЯ */
 @media (max-width: 500px) {

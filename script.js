@@ -63,8 +63,12 @@ function renderDay() {
   const card = document.createElement('div');
   card.className = 'day-card';
 
-  const countText = lessons.length 
-    ? `${lessons.length} ${getLessonsWord(lessons.length)}` 
+  // Считаем только уникальные номера уроков
+  const uniqueLessonNumbers = [...new Set(lessons.map(l => l.lesson_num))];
+  const count = uniqueLessonNumbers.length;
+
+  const countText = count 
+    ? `${count} ${getLessonsWord(count)}` 
     : 'Нет уроков';
 
   if (!lessons.length) {

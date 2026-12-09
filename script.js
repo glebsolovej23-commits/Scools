@@ -5,10 +5,10 @@ let currentDayIndex = 0;
 let scheduleData = [];
 let editingLessonId = null;
 
-// Проверка сохраненной темы при загрузке
+// --- ПРОВЕРКА ТЕМЫ ПРИ ЗАГРУЗКЕ ---
+// Применяем класс dark, если он был сохранен
 if (localStorage.getItem('theme') === 'dark') {
-  document.body.classList.add('dark-mode');
-  // Меняем иконку на солнце сразу при загрузке
+  document.body.classList.add('dark');
   setTimeout(() => {
     const icon = document.getElementById('theme-icon');
     if (icon) {
@@ -221,9 +221,10 @@ async function delLesson(id) {
   load();
 }
 
+// --- ПЕРЕКЛЮЧЕНИЕ ТЕМЫ ---
 function toggleTheme() {
-  document.body.classList.toggle('dark-mode');
-  const isDark = document.body.classList.contains('dark-mode');
+  document.body.classList.toggle('dark');
+  const isDark = document.body.classList.contains('dark');
   const icon = document.getElementById('theme-icon');
   
   if (isDark) {
@@ -231,5 +232,6 @@ function toggleTheme() {
   } else {
     icon.innerHTML = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
   }
+  
   localStorage.setItem('theme', isDark ? 'dark' : 'light');
 }
